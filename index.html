@@ -302,7 +302,7 @@ html,body{background:#0b0b0d;color:#f2f2f2}
 #shareBtn .blk.red,#shareBtn.press .blk.red,#shareBtn:active .blk.red{height:48px!important;min-width:244px!important}
 #shareBtn:active .blk.red,#shareBtn.press .blk.red,#saveBtn:active .blk.red,#saveBtn.press .blk.red{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,226,180,.6),inset 0 -7px 0 #c4420f,0 1px 0 #0b0b0d!important}
 </style>
-<script src="lb.js"></script></head>
+<script src="lb.js"></script><style>#app>*:not(#map),body>*:not(#app):not(script):not(style){visibility:hidden!important}#map{visibility:visible!important;transition:none!important}</style></head>
 <body>
 <div id="app">
   <canvas id="cv" aria-label="불티가 옆으로 날아가는 20m 트랙"></canvas>
@@ -341,7 +341,7 @@ html,body{background:#0b0b0d;color:#f2f2f2}
     <button class="linkb" id="linkBtn">게임 링크 복사</button>
     <button class="ib" id="closeShare" aria-label="닫기"><span class="blk dark sm">CLOSE</span></button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<section id="map" aria-label="불티 포스터 위치">
+<section id="map" class="on" aria-label="불티 포스터 위치">
     <header><button class="back ib" id="back" aria-label="돌아가기"><span class="blk dark sm">BACK</span></button><h2>다른 불티 게임 보러가기</h2></header>
     <div class="svgw"><svg id="msvg"></svg></div>
     <div class="legend"><span><img data-spr="pin2" alt="">다른 불티 포스터</span></div>
@@ -658,7 +658,7 @@ const SPOT={   // 위치별 불티 위험 구역 (사진은 나중에 photo에 �
 const POSTERS=[
   // 게임 링크는 여기 url만 바꾸면 돼요 (나중에 GitHub 주소로)
   {id:'p1',name:'디자인홀',b:'b9',game:'불티 15m 맞히기',theme:'거리',url:'15m/'},
-  {id:'p2',name:'종합운동장·스튜던트플라자',b:'b24',game:'불티 1500도',theme:'온도',url:'https://claude.ai/artifact/GeqYdnkn8uvm65d8fMxLpk'},
+  {id:'p2',name:'종합운동장·스튜던트플라자',b:'b24',game:'불티 1500도',theme:'온도',url:'1500/'},
   {id:'p3',name:'민석도서관',b:'b21',game:'불티 찾기',theme:'발화시간',url:'find/'},
   {id:'p4',name:'전자정보관',b:'b2'},
   {id:'p5',name:'국제관',b:'b7'}
