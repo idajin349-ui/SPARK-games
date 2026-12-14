@@ -3,6 +3,14 @@
  * 시트의 [확장 프로그램 → Apps Script]에 이 코드 전체를 붙여 넣고 "웹 앱"으로 배포하세요.
  * 시트 탭 '기록'에 모든 플레이가 한 줄씩, '이름변경'에 이름 바꾼 기록이 쌓여요.
  */
+// ★ 처음 한 번: 위쪽 함수 목록에서 setup 을 고르고 [실행] → 권한 허용. 시트에 '기록', '이름변경' 탭이 생기면 성공이에요.
+function setup() {
+  tab_('기록', HEAD_REC);
+  tab_('이름변경', HEAD_NAME);
+  CacheService.getScriptCache().remove('site-on');
+  Logger.log('게임 사이트 연결: ' + (siteOn_() ? '정상' : '안 됨'));
+}
+
 // 게임 사이트가 내려가면(삭제·비공개·Pages 끄기) 점수 받기도 자동으로 멈춰요. 10분마다 확인해요.
 const GAME_SITE = 'https://idajin349-ui.github.io/SPARK-games/lb.js';
 function siteOn_() {
