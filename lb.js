@@ -1,6 +1,6 @@
 /* 불티 게임 점수 모으기 (세 게임이 함께 써요)
    ▼ 구글 Apps Script "웹 앱" 주소를 따옴표 안에 붙여 넣으세요. 비워 두면 점수는 각자 폰에만 저장돼요. */
-const LB_URL = 'https://script.google.com/macros/s/AKfycbzEKv_Oat4dw8WqNQI7etmuiDCqYv_WJvptoJhvimmA11cx8QS6gJTTuQ5rUTK4R5XQ/exec';
+const LB_URL = 'https://script.google.com/macros/s/AKfycbyYAmNo7Wk9BKKZdLp0umhxgdYgOibRDBBRgkBlOyEOeHQ1cVhkBOMP5OE8cJ5eFWbh/exec';
 
 (function(){
   let dev='anon';
