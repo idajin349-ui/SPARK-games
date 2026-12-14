@@ -848,7 +848,7 @@ $('retryBtn').onclick=()=>{sc(false);$('scrim').classList.remove('dark');$('res'
 
 // ---------- 랭킹 (불티 15m·불티 찾기와 같은 모양, 시안용 임시 데이터) ----------
 const SCORES=[{n:'플라자불꽃',t:2350},{n:'불씨지킴이',t:2000},{n:'불꽃소녀',t:1650},{n:'시험기간',t:1300},{n:'조용히날려',t:950},{n:'불티헌터',t:600}];
-if(window.LB&&LB.on){SCORES.length=0;LB.load('1500','order=desc').then(r=>{if(!r)return;r.forEach(x=>SCORES.push({n:x.n,t:x.s}))})}
+if(window.LB&&LB.on){SCORES.length=0;LB.load('1500','order=desc').then(r=>{if(!r)return;r.forEach(x=>{if(x.dev!==LB.dev)SCORES.push({n:x.n,t:x.s})})})}
 const NICK_KEY='bulti15-nick';
 let NICK_MEM=null;
 function getNick(){if(NICK_MEM)return NICK_MEM;try{const v=JSON.parse(localStorage.getItem(NICK_KEY)||'null');if(v&&v.name)return NICK_MEM=v}catch(_){}
@@ -864,7 +864,7 @@ function editName(el){const old=getNick().name,inp=document.createElement("input
   const save=()=>{if(done)return;done=true;const v=inp.value.replace(/\s+/g," ").trim().slice(0,8);if(v&&v!==old)setNick(v);renderRank(RANK_T)};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();save()}else if(e.key==="Escape"){inp.value=old;save()}});inp.addEventListener("blur",save)}
 
-function renderRank(my){
+function renderRank(my){try{const pb=+localStorage.getItem('b1500_best')||0;if(pb&&(my==null||pb>my))my=pb}catch(_){}
   RANK_T=my;let nick="나";try{nick=getNick().name}catch(_){}
   const rows=SCORES.map(r=>({...r})).concat(my!=null?[{n:nick,t:my,me:true}]:[]).sort((a,b)=>b.t-a.t||(a.me?-1:1)),me=rows.findIndex(r=>r.me);
   const row=(r,i)=>`<li class="rw ${r.me?'me':'r'+Math.min(i+1,4)}"><b>${i===0&&!r.me?'':i+1}</b><span>${r.me?myName(r.n):esc(r.n)}</span><span class="d">${r.t.toLocaleString()}점</span></li>`;

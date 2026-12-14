@@ -1015,7 +1015,7 @@ function finish(why,after,banned){
 // ---------- 랭킹 (15m 게임과 같은 모양, 프로토타입 임시 데이터) ----------
 const SCORES=[{n:'도서관지박령',t:36,m:0,e:52},{n:'산책하던김씨',t:41,m:1,e:60},{n:'불꽃소녀',t:47,m:0,e:71},{n:'시험기간',t:55,m:2,e:80},{n:'조용히날려',t:63,m:1,e:95},{n:'불티헌터',t:74,m:3,e:110}];
 let RANK_X={m:0,e:0}; // 내 헛신고 수·끝낸 시각(동점일 때 순위용) // t = 불티 발견 평균 시각(분), 짧을수록 높은 순위
-if(window.LB&&LB.on){SCORES.length=0;LB.load('find','order=asc').then(r=>{if(!r)return;r.forEach(x=>SCORES.push({n:x.n,t:x.s,m:(x.x&&x.x.m)||0,e:0}))})}
+if(window.LB&&LB.on){SCORES.length=0;LB.load('find','order=asc').then(r=>{if(!r)return;r.forEach(x=>{if(x.dev!==LB.dev)SCORES.push({n:x.n,t:x.s,m:(x.x&&x.x.m)||0,e:0})})})}
 const NICK_KEY='bulti15-nick';
 let NICK_MEM=null;
 function getNick(){if(NICK_MEM)return NICK_MEM;try{const v=JSON.parse(localStorage.getItem(NICK_KEY)||'null');if(v&&v.name)return NICK_MEM=v}catch(_){}
@@ -1024,7 +1024,7 @@ function getNick(){if(NICK_MEM)return NICK_MEM;try{const v=JSON.parse(localStora
 function setNick(n){window.LB&&LB.send({type:'name',name:n});const v={name:n,auto:false};NICK_MEM=v;try{localStorage.setItem(NICK_KEY,JSON.stringify(v))}catch(_){}}
 let RANK_T;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderRank(myT){ // 발견 평균 시각이 짧은 순. 내 줄은 항상 빨간 줄 + '나' 표시
+function renderRank(myT){try{const pb=+localStorage.getItem("bd9_best")||0;if(pb&&(myT==null||pb<myT))myT=pb}catch(_){} // 발견 평균 시각이 짧은 순. 내 줄은 항상 빨간 줄 + '나' 표시
   RANK_T=myT;
   let nick="나";try{nick=getNick().name}catch(_){}
   const rows=SCORES.map(r=>({...r})).concat(myT!=null?[{n:nick,t:myT,m:RANK_X.m,e:RANK_X.e,me:true}]:[]).sort((a,b)=>a.t-b.t||a.m-b.m||a.e-b.e||(a.me?-1:1)),me=rows.findIndex(r=>r.me);
