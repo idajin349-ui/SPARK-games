@@ -1098,7 +1098,7 @@ function buildMap(){
   svg.innerHTML=s; fitMap();
   $('plist').innerHTML=POSTERS.map((p,i)=>{const cur=p.id===curId,R=SPOT[p.id]||{},bn=(MAP.b.find(x=>x.id===p.b)||{}).no;return `<li class="${cur?'cur':''}" data-id="${p.id}"><b>${i+1}</b><div><strong>${p.name}</strong><small>${cur?'지금 하고 있는 게임: '+p.game:(p.game?p.game:'불티 포스터 '+(i+1))}${p.theme?` <span class="thm">${p.theme}</span>`:''}</small>${(()=>{const t=board(p.id)[0];return t?`<span class="top"><img src="${SPR.first}" alt="1위">${t.me?'나':t.n} · ${t.txt}</span>`:'';})()}</div>${cur?`<em class="hereb"><img src="${SPR.here}" alt="지금 여기"></em>`:(p.game?'<em>포스터에서 QR</em>':'<em>준비 중</em>')}<i class="chev">▾</i></li>`+
     `<li class="det" data-for="${p.id}"><div class="detWrap"><div class="detIn"><div class="ph"><span>${bn?bn+'번 건물 · ':''}${p.name}<br><small>📷 건물 사진 자리</small></span><img src="${R.photo||'../photos/'+p.id+'.jpg'}" alt="${p.name} 사진" onerror="if(!this.dataset.t&&/\.jpg$/.test(this.src)){this.dataset.t=1;this.src=this.src.replace(/\.jpg$/,'.png')}else this.remove()"></div>`+
-    `<h4>불티 위험 구역</h4>${R.risks&&R.risks.length?`<ul>${R.risks.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p class="none">위험 구역 설명을 준비하고 있어요.</p>'}${cur?'<div class="go2 here">지금 이 장소에서 하고 있어요</div>':p.url?`<a class="go2" href="${p.url}" target="_blank" rel="noopener">다른 장소 불티 신고하기 <span class="ar">›</span><small>${p.theme} · ${p.game}</small></a>`:'<div class="go2 off">게임 준비 중</div>'}</div></div></li>`;}).join('');
+    `<h4>불티 위험 구역</h4>${R.risks&&R.risks.length?`<ul>${R.risks.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p class="none">위험 구역 설명을 준비하고 있어요.</p>'}${cur?'<div class="go2 here">지금 이 장소에서 하고 있어요</div>':p.url?`<a class="go2" href="${p.url}" >다른 장소 불티 신고하기 <span class="ar">›</span><small>${p.theme} · ${p.game}</small></a>`:'<div class="go2 off">게임 준비 중</div>'}</div></div></li>`;}).join('');
 }
 
 function openSpot(id,scroll){const li=document.querySelector(`#plist > li[data-id="${id}"]`);if(!li)return;const open=!li.classList.contains('sel');const prev=document.querySelector('#plist > li.det.open');const lag=prev&&(prev.compareDocumentPosition(li)&4)?520:0;
@@ -1124,7 +1124,7 @@ $("back").onclick=()=>$("map").classList.remove("on");
 })();
 // ---------- 결과 카드 저장·공유 (15m 게임과 같은 방식) ----------
 {
-const GAME_URL='https://idajin349-ui.github.io/bulti-games/find/';
+const GAME_URL='https://idajin349-ui.github.io/SPARK-games/find/';
 const loadImg=u=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u;});
 let cardBlob=null,cardURL=null;
 async function makeCard(){
