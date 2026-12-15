@@ -778,15 +778,8 @@ html,body{background:#0e0b0c}
 const TILE_W=[[0,28],[1,28],[2,16],[4,9],[5,19]];let TILEMAP=[];
 function tileOf(i){if(!TILEMAP.length||TILEMAP.length<N*N){TILEMAP=[];for(let k=0;k<N*N;k++){let r=Math.random()*100,t=5;for(const [v,w] of TILE_W){if(r<w){t=v;break}r-=w}TILEMAP.push(t)}const sp=[...Array(N*N).keys()].sort(()=>Math.random()-.5);[3,6,7].forEach((b,k)=>TILEMAP[sp[k]]=b)}return TILEMAP[i]}
 addEventListener('DOMContentLoaded',function(){const ic=document.querySelector('#mStone .mi');if(ic)ic.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M8 30 L32 30 L36 37 L4 37 Z%22 fill=%22%231a1a1a%22 stroke=%22%23fff%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/%3E%3Cellipse cx=%2220%22 cy=%2231%22 rx=%227%22 ry=%222%22 fill=%22%23000%22 opacity=%22.5%22/%3E%3Cpath d=%22M20 32 C20 32 10 20 10 13.5 A10 10 0 0 1 30 13.5 C30 20 20 32 20 32 Z%22 fill=%22%23d7262b%22 stroke=%22%23fff%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M13 12 A7 7 0 0 1 19 5.5%22 fill=%22none%22 stroke=%22%23ff8a85%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2220%22 cy=%2213.5%22 r=%223.6%22 fill=%22%237a0d10%22/%3E%3C/svg%3E';
-  // START: 모형 사진이 확대되며 안으로 들어가는 느낌
-  const sb=document.getElementById('startBtn');
-  sb.addEventListener('click',()=>{const img=document.querySelector('#dioIn .dio img'),app=document.getElementById('app');if(!img||!app)return;
-    const a=app.getBoundingClientRect(),r=img.getBoundingClientRect();if(!r.width)return;
-    const f=img.cloneNode();f.id='enterFx';Object.assign(f.style,{left:(r.left-a.left)+'px',top:(r.top-a.top)+'px',width:r.width+'px',height:r.height+'px'});app.appendChild(f);
-    const sx=a.width/r.width*2.6;
-    f.animate([{transform:'translate(0,0) scale(1)',opacity:1,filter:'blur(0)'},{transform:`translate(${a.width/2-(r.left-a.left)-r.width/2}px,${a.height*.45-(r.top-a.top)-r.height*.45}px) scale(${sx})`,opacity:0,filter:'blur(2px)'}],{duration:900,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'}).onfinish=()=>f.remove();
-  },true);
-});
+
+})();
 </script>
 <script>
 const LIVES=0; // 목숨 없음(0). 3으로 바꾸면 다시 켜짐                         // 목숨: 방화포를 잘못 덮으면(빈 바닥·이미 타는 칸) -1
