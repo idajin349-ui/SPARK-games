@@ -10,6 +10,7 @@
 | 불티 15m 맞히기 (디자인홀) | https://idajin349-ui.github.io/SPARK-games/15m/ | `15m/` |
 | 불티 찾기 (민석도서관) | https://idajin349-ui.github.io/SPARK-games/find/ | `find/` |
 | 불티 1500도 (종합운동장·스튜던트플라자) | https://idajin349-ui.github.io/SPARK-games/1500/ | `1500/` |
+| 캠퍼스와 숲 사이, 불티 (불티 찾기 캠퍼스 모형 편, 시안) | https://idajin349-ui.github.io/SPARK-games/campus/ | `campus/` |
 
 > SPARK 앱의 "불티 게임 해보기" 버튼에는 맨 위 주소 하나만 걸면 돼요. 지도 화면이 바로 열리고, 장소를 눌러 게임을 골라 들어가요. BACK을 누르면 앱 이전 화면으로 돌아가요.
 >
